@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundvis Pricing Offer — HansaInvest</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f3f0;
+            color: #2c2c2c;
+            overflow-x: hidden;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f3f0 0%, #e8e6e3 100%);
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f5f3f0 0%, #e8e6e3 100%);
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="%23c9b8a8" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="%23f5f3f0"/><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            display: flex;
+            flex-direction: column;
+            padding: 60px 80px;
+            position: relative;
+            overflow: auto;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Decorative elements */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 184, 168, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .slide::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(201, 184, 168, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            min-height: calc(100vh - 120px);
+        }
+
+        /* Slide indicator */
+        .slide-indicator {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .slide-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(44, 44, 44, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slide-dot.active {
+            background: #d4a574;
+            transform: scale(1.2);
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #d4a574;
+            padding-bottom: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+            display: block;
+        }
+
+        .client-logo {
+            height: 56px;
+            width: auto;
+            display: block;
+            opacity: 0.95;
+        }
+
+        /* ===== SLIDE 1: OVERVIEW ===== */
+        .slide-1 { display: none; }
+        .slide-1.active { display: flex; }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            flex: 1;
+        }
+
+        .left-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .title-block { margin-bottom: 30px; }
+
+        .proposal-heading {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .pricing-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #d4a574;
+        }
+
+        .pricing-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 64px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .price-annual {
+            font-size: 56px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .price-period {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 14px;
+        }
+
+        /* Monthly meta box */
+        .pricing-meta {
+            margin: 12px 0 22px;
+            padding: 14px 16px;
+            background: #f2f1ef;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 10px 18px;
+            align-items: center;
+        }
+
+        .meta-grid .label {
+            font-weight: 700;
+            color: #555;
+        }
+
+        .meta-grid .value {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .pricing-divider {
+            height: 1px;
+            background: #eee;
+            margin: 18px 0;
+        }
+
+        .pricing-details {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .pricing-details span {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .pricing-details strong { color: #2c2c2c; }
+
+        .right-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .module-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            border-top: 3px solid #d4a574;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .module-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #d4a574;
+            margin-bottom: 8px;
+        }
+
+        .module-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .module-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .expand-hint {
+            font-size: 11px;
+            color: #d4a574;
+            margin-top: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .timeline-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .timeline-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            position: relative;
+            padding-left: 0;
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            width: 2px;
+            height: 20px;
+            background: #d4a574;
+        }
+
+        .timeline-dot {
+            width: 32px;
+            height: 32px;
+            background: #d4a574;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-phase {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline-duration {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+
+
+
+
+        /* Footer */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            gap: 20px;
+        }
+
+        .footer-left {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .footer-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-item span:last-child {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .acceptance-section {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-accept {
+            background: #2c2c2c;
+            color: white;
+        }
+
+        .btn-accept:hover {
+            background: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-decline {
+            background: white;
+            color: #2c2c2c;
+            border: 2px solid #2c2c2c;
+        }
+
+        .btn-decline:hover { background: #f5f3f0; }
+
+        .btn-nav {
+            background: #d4a574;
+            color: white;
+            padding: 10px 20px;
+            font-size: 12px;
+        }
+
+        .btn-nav:hover { background: #c9955f; }
+        .btn-nav:disabled { background: #ddd; cursor: not-allowed; }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 780px;
+            width: calc(100% - 80px);
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover { color: #2c2c2c; }
+
+        .btn-confidentiality {
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: underline;
+            transition: color 0.3s ease;
+            margin-top: 10px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .btn-confidentiality:hover {
+            color: #d4a574;
+        }
+
+        .confidentiality-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .confidentiality-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .confidentiality-content {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .confidentiality-close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            border: none;
+            background: none;
+        }
+
+        .confidentiality-close:hover {
+            color: #2c2c2c;
+        }
+
+        .confidentiality-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+
+        .confidentiality-text {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .modal-section { margin-bottom: 25px; }
+
+        .modal-section-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            color: #d4a574;
+        }
+
+        .modal-section ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .modal-section li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .modal-section li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #d4a574;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 1600px) {
+            .slide { padding: 40px 60px; }
+            .proposal-heading { font-size: 40px; }
+            .price { font-size: 56px; }
+            .price-annual { font-size: 50px; }
+            .main-grid { gap: 30px; }
+        }
+
+        @media (max-width: 1200px) {
+            .main-grid { grid-template-columns: 1fr; gap: 25px; }
+            .modules-grid { grid-template-columns: 1fr 1fr; }
+            .modules-detailed { grid-template-columns: 1fr; }
+            .slide { padding: 30px 40px; }
+        }
+
+        @media print {
+            body { background: white; }
+            .slide {
+                width: 100%;
+                height: auto;
+                min-height: 100vh;
+                padding: 40px;
+            }
+            .slide-indicator, .nav-buttons { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- SLIDE 1: OVERVIEW -->
+        <div class="slide slide-1 active">
+            <div class="content">
+                <div class="header">
+                    <div class="logo">
+                        <img src="fundvis-logo.png" alt="Fundvis" class="logo-img" />
+                    </div>
+
+                    <!-- TOP RIGHT: client logo -->
+                    <div class="logo">
+                        <!-- Replace hansainvest-logo.png with your actual client logo -->
+                        <img src="hansainvest-logo.png" alt="HansaInvest" class="client-logo" />
+                    </div>
+                </div>
+
+                <div class="main-grid">
+                    <div class="left-section">
+                        <div class="title-block">
+                            <h1 class="proposal-heading">Pricing Offer — HansaInvest</h1>
+                            <p class="subtitle">
+                                Centralize onboarding, monitoring & screening, reporting, and intelligence & automation for third-party delegates with streamlined workflows and AI-assisted insights.
+                            </p>
+                        </div>
+
+                        <div class="pricing-box">
+                            <!-- MONTHLY -->
+                            <div class="pricing-label">Monthly Platform License</div>
+                            <div class="price">€4,500</div>
+                            <div class="price-period">per month (ex. VAT)</div>
+
+                            <div class="pricing-meta">
+                                <div class="meta-grid">
+                                    <div class="label">Includes:</div>
+                                    <div class="value">€3,000 + €1,500 base fee</div>
+
+                                    <div class="label">Package:</div>
+                                    <div class="value">Package C</div>
+
+                                    <div class="label">Delegates:</div>
+                                    <div class="value">150</div>
+                                </div>
+                            </div>
+
+                            <!-- ANNUAL -->
+                            <div class="pricing-label">Annual License Fee</div>
+                            <div class="price-annual">€54,000</div>
+                            <div class="price-period">per year (ex. VAT)</div>
+
+                            <div class="pricing-divider"></div>
+
+                            <div class="pricing-details">
+                                <span><strong>Includes:</strong></span>
+                                <span>✓ All 4 core modules</span>
+                                <span>✓ 10 internal users</span>
+                                <span>✓ 1 user per counterparty</span>
+                                <span>✓ AWS cloud hosting (Frankfurt)</span>
+                                <span>✓ 24/7 monitoring &amp; support</span>
+                                <span style="margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;">
+                                    <strong>Add-ons:</strong> €80/internal user, €40/external user
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-section">
+                        <div class="modules-grid">
+                            <div class="module-card" onclick="expandModule(0)">
+                                <div class="module-number">1.0</div>
+                                <div class="module-name">Onboarding</div>
+                                <div class="module-desc">Best practice DDQs with AI-powered data extraction, automated risk scoring, executive summary creation, and centralized approval workflows</div>
+                                <div class="expand-hint">Click to expand →</div>
+                            </div>
+
+                            <div class="module-card" onclick="expandModule(1)">
+                                <div class="module-number">2.0</div>
+                                <div class="module-name">Monitoring &amp; Screening</div>
+                                <div class="module-desc">Automated KPI distribution with AI quality review, incident workflows with escalation, and third-party screening integration</div>
+                                <div class="expand-hint">Click to expand →</div>
+                            </div>
+
+                            <div class="module-card" onclick="expandModule(2)">
+                                <div class="module-number">3.0</div>
+                                <div class="module-name">Reporting</div>
+                                <div class="module-desc">Board-ready reporting with targeted extractions, automated regulatory outputs (DORA, GDPR, ISO, 22/806), and audit trails</div>
+                                <div class="expand-hint">Click to expand →</div>
+                            </div>
+
+                            <div class="module-card" onclick="expandModule(3)">
+                                <div class="module-number">4.0</div>
+                                <div class="module-name">Chatbot</div>
+                                <div class="module-desc">Query documents and datasets using natural language, extract and summarize information, initiate processes and analyze datapoints</div>
+                                <div class="expand-hint">Click to expand →</div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-section">
+                            <div class="timeline-title">Implementation Timeline: 4 Weeks</div>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot">1</div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-phase">Weeks 1-2</div>
+                                        <div class="timeline-duration">Agentic network setup, Methodology and Context preparation</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot">2</div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-phase">Week 3</div>
+                                        <div class="timeline-duration">Training on Context data</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot">3</div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-phase">Week 4</div>
+                                        <div class="timeline-duration">Result feedback on produced Executive summaries</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <div class="footer-left">
+                        <div class="footer-item">
+                            <span class="footer-label">Fundvis S.A.</span>
+                            <span>9, rue de Laboratoire, 1911 Luxembourg</span>
+                        </div>
+                        <button class="btn-confidentiality" onclick="openConfidentialityModal()">Confidentiality Clause</button>
+                    </div>
+
+                    <div class="acceptance-section">
+                        <a class="btn btn-accept"
+                           href="mailto:contact@fundvis.org?subject=Fundvis%20Pricing%20Offer%20—%20Feedback%20Request%20(HansaInvest)&body=Hello%20Fundvis%20Team%2C%0D%0A%0D%0AWe%20would%20like%20to%20provide%20feedback%20on%20the%20pricing%20offer%3A%0D%0A%0D%0A%0D%0ABest%20regards%2C%0D%0A">
+                            Give us your Feedback
+                        </a>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- Modal for expanded details -->
+    <div id="moduleModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Confidentiality Modal -->
+    <div id="confidentialityModal" class="confidentiality-modal">
+        <div class="confidentiality-content">
+            <button class="confidentiality-close" onclick="closeConfidentialityModal()">&times;</button>
+            <div class="confidentiality-title">Confidentiality Clause</div>
+            <div class="confidentiality-text">
+                This pricing offer and any related materials are confidential and intended solely for HansaInvest. They may not be shared with third parties or reproduced (in whole or in part) without Fundvis' prior written consent, except where disclosure is required by law or regulation.
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-indicator">
+        <div class="slide-dot active" onclick="goToSlide(0)"></div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        const moduleDetails = [
+            {
+                title: "Module 1.0: Onboarding",
+                sections: [
+                    {
+                        title: "Best practice DDQs and AI powered data extraction",
+                        items: [
+                            "DDQ by an expert",
+                            "Data extracted from various sources: PDF, Word, Excel, PPT etc",
+                            "Validation checks on Documents and imported data",
+                            "Centralized and scalable workflow"
+                        ]
+                    },
+                    {
+                        title: "Automated Risk scoring",
+                        items: [
+                            "AI powered risk scoring for repeatable and scalable quality",
+                            "Human in the Loop interaction (expert validations)"
+                        ]
+                    },
+                    {
+                        title: "Executive summary creation",
+                        items: [
+                            "Executive summary creation based on Information and comment provided",
+                            "Executive Summary Dashboard, highlighting Red and yellow Flags",
+                            "AI proposition for Problem mitigation"
+                        ]
+                    },
+                    {
+                        title: "Centralized Approval and Audit trails",
+                        items: [
+                            "Access for Approvers to the entire workflow and the Executive summary",
+                            "Integrated approval flow",
+                            "Audit trail of all interactions and validation steps"
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "Module 2.0: Monitoring & Screening",
+                sections: [
+                    {
+                        title: "KPI Monitoring",
+                        items: [
+                            "Automated KPI distribution and AI powered quality review"
+                        ]
+                    },
+                    {
+                        title: "Incidents, Alerts & Deadlines",
+                        items: [
+                            "Incident workflows with classification and escalation paths",
+                            "Automated reminders, alerts, and deadline management to reduce manual chasing"
+                        ]
+                    },
+                    {
+                        title: "Screening & Analytics",
+                        items: [
+                            "Support integrations with third-party screening tools for name/entity screening",
+                            "Provide dashboards and statistics across all delegates and providers"
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "Module 3.0: Reporting",
+                sections: [
+                    {
+                        title: "Board & Management Reporting",
+                        items: [
+                            "Generate board-ready reporting and targeted extractions using filters",
+                            "Schedule recurring reporting outputs and distribute to stakeholders"
+                        ]
+                    },
+                    {
+                        title: "Regulatory Outputs",
+                        items: [
+                            "Automated creation of regulatory outputs such as: DORA, GDPR, ISO, 22/806 etc."
+                        ]
+                    },
+                    {
+                        title: "Audit Trail & Evidence Packs",
+                        items: [
+                            "Maintain traceability of reported data through audit trails and evidence packs",
+                            "Support reviews, audits, and controls"
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "Module 4.0: Chatbot",
+                sections: [
+                    {
+                        title: "Document Chatbot",
+                        items: [
+                            "Query documents and datasets using natural language",
+                            "Extract and summarize relevant information from questionnaires, reports, and historical records",
+                            "Initiate processes or analyse your Datapoints"
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            const dots = document.querySelectorAll('.slide-dot');
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            slides[n].classList.add('active');
+            dots[n].classList.add('active');
+            currentSlide = n;
+
+
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) showSlide(currentSlide - 1);
+        }
+
+        function goToSlide(n) { showSlide(n); }
+
+        function expandModule(moduleIndex) {
+            const module = moduleDetails[moduleIndex];
+            let html = `<h2 class="modal-title">${module.title}</h2>`;
+
+            module.sections.forEach(section => {
+                html += `
+                    <div class="modal-section">
+                        <div class="modal-section-title">${section.title}</div>
+                        <ul>
+                            ${section.items.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            });
+
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('moduleModal').classList.add('active');
+        }
+
+         function closeModal() {
+            document.getElementById('moduleModal').style.display = 'none';
+        }
+
+        function openConfidentialityModal() {
+            document.getElementById('confidentialityModal').classList.add('active');
+        }
+
+        function closeConfidentialityModal() {
+            document.getElementById('confidentialityModal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('moduleModal');
+            modal.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+
+            const confidentialityModal = document.getElementById('confidentialityModal');
+            confidentialityModal.addEventListener('click', function(event) {
+                if (event.target === confidentialityModal) {
+                    closeConfidentialityModal();
+                }
+            });
+        });
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('moduleModal');
+            if (event.target === modal) closeModal();
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+            if (e.key === 'Escape') {
+                closeModal();
+                closeConfidentialityModal();
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
